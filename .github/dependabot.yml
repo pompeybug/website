@@ -1,0 +1,28 @@
+# Dependabot checks npm packages and GitHub Actions every week, and opens a
+# pull request straight away for any security alert.
+# Patch and minor updates are merged automatically once the checks pass
+# (see workflows/dependabot-automerge.yml); major updates wait for a person.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/London
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/London
+    groups:
+      actions:
+        update-types: [minor, patch]

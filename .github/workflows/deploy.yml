@@ -8,6 +8,10 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  # Nightly, to pick up Dependabot's auto-merges, which cannot trigger a push
+  # run. deploy.sh does nothing if main has not moved.
+  schedule:
+    - cron: "15 3 * * *"
 
 concurrency:
   group: deploy-${{ github.ref }}
