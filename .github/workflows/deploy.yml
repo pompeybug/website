@@ -28,7 +28,8 @@ jobs:
 
   deploy:
     needs: check
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    # Skipped until the VPS deploy key and SITE_URL are set up in the repo.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.SITE_URL != ''
     runs-on: ubuntu-latest
     steps:
       # The deploy key is locked on the VPS (authorized_keys command=) to
