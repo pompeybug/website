@@ -169,7 +169,9 @@ function card(data, { level = 'h3', loading = 'lazy' } = {}) {
   return html`<li>
       <article>
         <figure class="thumb" data-align="${data.align}">
-          <img class="card-cover" src="${data.cover ?? ''}" alt="" loading="${loading}" decoding="async" ${raw(data.cover ? '' : 'hidden')}>
+          ${data.cover
+            ? html`<img class="card-cover" src="${data.cover}" alt="" loading="${loading}" decoding="async">`
+            : html`<img class="card-cover" alt="" loading="${loading}" decoding="async" hidden>`}
           <img class="empty" src="/img/logo-w.svg?v=2" alt="" loading="${loading}" ${raw(data.cover ? 'hidden' : '')}>
         </figure>
         <p class="kicker">${data.section}</p>
